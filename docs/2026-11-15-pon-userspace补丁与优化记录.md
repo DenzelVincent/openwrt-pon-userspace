@@ -16,6 +16,7 @@
 |---|---|---|---|---|
 | luci-app-pon 概览页光模块状态卡片 | 概览页新增光模块状态卡片，经 `ponctl frontend` 读 rx/tx/温度，读不到时整卡隐藏 | `9667359` | 待验收（未进固件） | 不适用标准 SFP/ethtool -m 口径；进固件后核卡片读数与读不到时的隐藏 |
 | 光模块卡片补线路模式/线路状态/ONU 状态 | 卡片内补线路模式、线路状态与 ONU 状态；无 WiFi 机型不加载 hg5585f 配置 | `1128d06` | 待验收（未进固件） | 进固件后核三项显示与无 WiFi 机型的配置加载 |
+| airoha-pond 启动即保护 OOM 评分 | 每次 daemon 启动时把 `/proc/self/oom_score_adj` 写为 `-1000`，覆盖 procd respawn 重新 exec 后的评分重置；失败仅告警不阻断 PON 服务。来源：[wuziwei/ponwrt 713311e9bb87cd506d2ee9b54e0a2f3ab590e1ab](https://github.com/wuziwei/ponwrt/commit/713311e9bb87cd506d2ee9b54e0a2f3ab590e1ab) | `364f1c7d10` | 11-29 待验收 | 新增写入换行与启动路径单测；本机无 Rust 工具链，待编译并实机核对 respawn 后评分仍为 `-1000`；11-29 当前固件启动路径已生效（pid 1768，`oom_score_adj=-1000`），procd respawn 场景未验 |
 | 忽略 IDE 与 tmp | 忽略 IDE 与 tmp 目录 | `5cd9a46` | — | 仅仓库整理，不进固件 |
 
 ## 二、待办
