@@ -5,9 +5,6 @@
 'require fs';
 'require uci';
 
-// 概览页按文件名排序装载 include，26 落在 25_storage（存储）与 29_ports（端口）之间。
-// 数据与 pon/status.js 同源，走 ponctl 快照接口；该 exec 已由 luci-app-pon 的 ACL 放行。
-// 线路模式/线路状态/ONU 状态与光功率共用同一次快照，不额外增加轮询开销。
 
 function modeLabel(mode) {
 	switch (mode) {
@@ -99,8 +96,6 @@ return baseclass.extend({
 	},
 
 	render: function(lines) {
-		// 线路快照可用就显示卡片（未配置线路、守护进程不可用时返回 null）；
-		// 单字段读失败/未上报仍留在卡片里，分别显示为“读取失败”“设备未提供”。
 		var usable = (lines || []).filter(function(item) {
 			return !item.error;
 		});
