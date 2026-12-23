@@ -1,7 +1,7 @@
 # pon-userspace 补丁与优化记录（main）
 
 起始：2026-11-15
-上游：`pbs05/openwrt-pon-userspace`，对比基准 `upstream/main a903fcc80f`（2026-11-16）。
+上游：`pbs05/openwrt-pon-userspace`，对比基准 `upstream/main c5c145a5dd`（2026-12-23 拉取）。
 范围：本表只记录 `main` 相对上游实际保留的改动。固件侧见 PonWrt 台账，驱动侧见 `openwrt-pon-drivers` 同名文档。
 
 记录规范：
@@ -15,10 +15,10 @@
 
 | 优化项 | 优化方案简介 | 关联提交 | 验收状态 | 验收说明 |
 |---|---|---|---|---|
-| luci-app-pon 概览页光模块状态卡片 | 概览页在存储与端口之间新增光模块卡片；按 `uci` 的 `xpon` 线路逐条调用 `ponctl status --json`，同一次快照显示线路模式、线路状态、ONU 状态、收/发光功率与光模块温度。无可用线路快照时整卡隐藏，单字段读取失败显示“读取失败” | `e157ebfcd8` | 待验收（未进固件） | 卡片直接消费现有 `ponctl status --json`，没有新增后端或 ACL；已核对 `schema_version=1`、字段名与 ACL 放行项，JS 语法检查通过。尚未进固件，也未在 LuCI 页面实测 |
+| 概览页光模块卡片补充中文注释 | 在 `26_pon.js` 补充卡片位置、数据来源与字段降级行为说明；卡片功能本身已由上游合入 | `e157ebfcd8` | — | 合并上游后仅保留注释差异，JS 语法检查通过 |
 | 忽略 IDE 与临时目录 | 仓库根 `.gitignore` 忽略 `.idea/`、`.vscode/`、`.vs/`、`tmp/` | `aa827ee018`、`dfb08a5a33` | — | 仅仓库整理，不进固件 |
 
-`luci-app-pon` 包版本随卡片提交从 3 升至 5。
+合并上游后 `luci-app-pon` 包版本为 6。
 
 ## 二、未迁入
 
