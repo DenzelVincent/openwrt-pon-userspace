@@ -15,6 +15,7 @@
 
 | 优化项 | 优化方案简介 | 关联提交 | 验收状态 | 验收说明 |
 |---|---|---|---|---|
+| Rust 包适配核心 `rust-package.mk` | `airoha-pon-daemons`、`airoha-ponctl` 改用核心 `$(INCLUDE_DIR)/rust-package.mk` 与 `RUST_PKG_DEPENDS`，移除已删除的 `rust/host` 依赖，并设 `PKG_SKIP_DOWNLOAD` 允许 cargo 获取 crates | `db69c067ba` | 待验收 | 上游 packages 已移除 `lang/rust/rust-package.mk`；待云编译验证 |
 | 忽略 IDE 与临时目录 | 仓库根 `.gitignore` 忽略 `.idea/`、`.vscode/`、`.vs/`、`tmp/` | `aa827ee018`、`dfb08a5a33` | — | 仅仓库整理，不进固件 |
 
 合并上游后 `luci-app-pon` 包版本为 6。
